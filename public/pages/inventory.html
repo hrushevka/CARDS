@@ -1,0 +1,31 @@
+<div class="page-container">
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h2>Мой Инвентарь</h2>
+      
+      <!-- Меню сортировки -->
+      <select id="sort-select" style="background:var(--surface-2); border:1px solid var(--border); padding:.5rem 1rem; border-radius:1rem; color:#fff; outline:none; cursor:pointer;">
+        <option value="all_random">Всё вместе (случайно)</option>
+        <optgroup label="Карточки">
+          <option value="cards_only">Только карточки</option>
+          <option value="cards_price_asc">Карточки: цена ↑</option>
+          <option value="cards_price_desc">Карточки: цена ↓</option>
+          <option value="cards_rarity_asc">Карточки: редкость ↑</option>
+          <option value="cards_rarity_desc">Карточки: редкость ↓</option>
+        </optgroup>
+        <optgroup label="Кейсы">
+          <option value="cases_only">Только кейсы</option>
+          <option value="cases_price_asc">Кейсы: цена ↑</option>
+          <option value="cases_price_desc">Кейсы: цена ↓</option>
+          <option value="cases_rarity_asc">Кейсы: редкость ↑</option>
+          <option value="cases_rarity_desc">Кейсы: редкость ↓</option>
+        </optgroup>
+      </select>
+    </div>
+    
+    <!-- Сетка инвентаря -->
+    <div id="inventory-container" class="cases-grid">
+      <p style="color:var(--text-dim)">Загрузка...</p>
+    </div>
+  </div>
+</div>

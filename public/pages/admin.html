@@ -1,0 +1,61 @@
+<div class="page-container">
+  <div style="border-bottom: 1px solid var(--border); margin-bottom: 1rem; display: flex; gap: 1rem;">
+    <button class="tab-btn active" id="tab-btn-cards">Карточки</button>
+    <button class="tab-btn" id="tab-btn-cases">Кейсы</button>
+    <button class="tab-btn" id="tab-btn-players">Игроки</button>
+  </div>
+
+  <div id="tab-cards" class="tab-content active">
+    <div class="card">
+      <div class="card-header"><h2>Добавить карточку</h2></div>
+      <!-- УБРАЛИ weight ИЗ ЭТОЙ ФОРМЫ -->
+      <form id="form-card" style="display:flex; flex-direction:column; gap:1rem;">
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <input type="text" name="name" placeholder="Название" required style="flex:1; background:var(--surface-2); border:1px solid var(--border); padding:.6rem 1rem; border-radius:1rem; color:#fff;">
+          <select name="rarity" style="background:var(--surface-2); border:1px solid var(--border); padding:.6rem 1rem; border-radius:1rem; color:#fff;">
+            <option value="common">Обычная</option><option value="rare">Редкая</option>
+            <option value="epic">Эпическая</option><option value="legendary">Легендарная</option>
+          </select>
+          <input type="number" name="price" placeholder="Цена" required style="width:100px; background:var(--surface-2); border:1px solid var(--border); padding:.6rem 1rem; border-radius:1rem; color:#fff;">
+        </div>
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <input type="file" name="image" accept="image/*" style="color:var(--text-dim);">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+    <div class="card" style="margin-top:1.5rem;"><div class="card-header"><h2>Карточки</h2></div><div id="cards-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:1rem;"></div></div>
+  </div>
+
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <div class="card-header"><h2>Добавить кейс</h2></div>
+      <form id="form-case" style="display:flex; flex-direction:column; gap:1rem;">
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <input type="text" name="name" placeholder="Название кейса" required style="flex:1; background:var(--surface-2); border:1px solid var(--border); padding:.6rem 1rem; border-radius:1rem; color:#fff;">
+          <input type="number" name="price" placeholder="Цена" required style="width:100px; background:var(--surface-2); border:1px solid var(--border); padding:.6rem 1rem; border-radius:1rem; color:#fff;">
+          <input type="text" name="icon" placeholder="Эмодзи (📦)" value="📦" style="width:100px; background:var(--surface-2); border:1px solid var(--border); padding:.6rem 1rem; border-radius:1rem; color:#fff;">
+          <select name="case-rarity" style="background:var(--surface-2); border:1px solid var(--border); padding:.6rem 1rem; border-radius:1rem; color:#fff;">
+            <option value="common">Обычная редкость</option><option value="rare">Редкая редкость</option>
+            <option value="epic">Эпическая редкость</option><option value="legendary">Легендарная редкость</option>
+          </select>
+        </div>
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:1rem; padding:1rem;">
+          <label style="display:block; margin-bottom:0.5rem; font-size:0.9rem; color:var(--text-dim);">Отметьте карточки и укажите их вес (шанс):</label>
+          <div id="case-cards-checkboxes" style="max-height: 200px; overflow-y: auto; display:flex; flex-direction:column; gap:5px;">
+            <p style="color:var(--text-dim); font-size:0.8rem;">Сначала добавьте карточки на вкладке "Карточки"</p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </form>
+    </div>
+    <div class="card" style="margin-top:1.5rem;"><div class="card-header"><h2>Список кейсов</h2></div><div id="cases-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1rem;"></div></div>
+  </div>
+
+  <div id="tab-players" class="tab-content">
+    <div class="card">
+      <div class="card-header"><h2>Игроки</h2></div>
+      <div id="players-list"></div>
+    </div>
+  </div>
+</div>
